@@ -1,0 +1,854 @@
+* {
+  box-sizing: border-box;
+}
+
+/* Light theme palette */
+:root {
+  --bg: #fff5f8;
+  --paper: #fff;
+  --ink: #492437;
+  --muted: #775365;
+  --edge: #f2cdda;
+  --accent: #b61454;
+  --soft: #ffe5ef;
+  --error: #ab0b35;
+  --dots: #f6bdd060;
+  --rose: #ef4681;
+  --panel: #ffe1ed;
+  --grid: #ff80ad44;
+}
+
+/* Dark theme palette */
+.dark {
+  color-scheme: dark;
+  --bg: #24141f;
+  --paper: #361e2c;
+  --ink: #fff6fa;
+  --muted: #ebc4d3;
+  --edge: #694157;
+  --accent: #ff9fc5;
+  --soft: #57263f;
+  --error: #ffadbb;
+  --dots: #ffc0d510;
+  --rose: #ff7aa8;
+  --panel: #552239;
+  --grid: #ff91b833;
+}
+
+/* Page and shared controls */
+body {
+  margin: 0;
+  background: radial-gradient(circle,var(--dots) 1.4px,transparent 1.6px) 0 0/24px 24px,var(--bg);
+  color: var(--ink);
+  font: 1rem/1.5 "Trebuchet MS",Arial,sans-serif;
+}
+
+button, input {
+  font: inherit;
+  color: inherit;
+}
+
+button, summary, input[type=range] {
+  cursor: pointer;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+button:hover {
+  color: var(--accent);
+}
+
+svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: middle;
+}
+
+/* Navigation and brand */
+header {
+  border-bottom: 1px solid var(--edge);
+  background: var(--paper);
+}
+
+nav, .brand, .row, summary, .presets {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+nav {
+  max-width: 1140px;
+  margin: auto;
+  height: 76px;
+  padding: 0 32px;
+}
+
+.brand {
+  font-size: 1.46rem;
+  letter-spacing: -1px;
+  font-weight: 700;
+  gap: 9px;
+}
+
+.brand svg {
+  width: 35px;
+  height: 35px;
+  stroke: none;
+}
+
+#theme {
+  border: 1px solid var(--edge);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  color: var(--muted);
+}
+
+#theme:hover, .presets button:hover {
+  background: var(--soft);
+}
+
+.dark .moon, :root:not(.dark) .sun {
+  display: none;
+}
+
+/* Calculator layout */
+main {
+  max-width: 948px;
+  margin: clamp(34px,5vh,64px) auto;
+  padding: 0 24px;
+}
+
+h1 {
+  text-align: center;
+  font-size: clamp(2rem,4vw,2.85rem);
+  letter-spacing: -.05em;
+  line-height: 1.13;
+  margin: 0 0 13px;
+}
+
+p {
+  margin: 0;
+}
+
+main>p {
+  text-align: center;
+  color: var(--muted);
+  margin-bottom: 36px;
+  font-size: 1.0625rem;
+}
+
+article, details {
+  background: var(--paper);
+  border: 1px solid var(--edge);
+  border-radius: 24px;
+  box-shadow: 0 12px 35px #a6175210,0 4px 0 var(--edge);
+}
+
+article {
+  display: grid;
+  grid-template-columns: 1.07fr 1fr;
+  padding: 16px;
+  gap: 12px;
+}
+
+section {
+  padding: 26px 26px 22px 18px;
+  min-width: 0;
+}
+
+label {
+  font-weight: 600;
+}
+
+#reset {
+  font-size: .9rem;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+#reset svg {
+  width: 16px;
+}
+
+/* Amount input, shortcuts and slider */
+.field {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid var(--edge);
+  border-radius: 13px;
+  padding: 0 17px;
+  height: 77px;
+  margin: 15px 0 18px;
+  font-size: 2rem;
+  color: var(--muted);
+  gap: 11px;
+}
+
+.field:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--soft);
+}
+
+#amount {
+  background: none;
+  border: 0;
+  outline: none;
+  width: 100%;
+  min-width: 0;
+  font-weight: 600;
+  letter-spacing: -1px;
+  color: var(--ink);
+  font-size: 2.1rem;
+}
+
+.presets {
+  gap: 8px;
+}
+
+.presets button {
+  flex: 1;
+  padding: 9px 0;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  font-weight: 500;
+  font-size: .91rem;
+}
+
+.presets button[aria-pressed=true] {
+  background: var(--soft);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+#slider {
+  width: 100%;
+  appearance: none;
+  height: 6px;
+  border-radius: 10px;
+  margin: 34px 0 14px;
+  display: block;
+  background: linear-gradient(to right,var(--rose) var(--pct),var(--edge) var(--pct));
+}
+
+#slider::-webkit-slider-thumb {
+  appearance: none;
+  background: var(--rose);
+  border: 3px solid white;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  box-shadow: 0 1px 6px #b91a5855;
+}
+
+#slider::-moz-range-thumb {
+  background: var(--rose);
+  border: 3px solid white;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+}
+
+.limits, .hint {
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.hint {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 26px;
+}
+
+.hint svg {
+  width: 17px;
+  flex: none;
+}
+
+#error {
+  color: var(--error);
+  font-size: .9rem;
+}
+
+#error:not(:empty) {
+  margin-bottom: 12px;
+}
+
+/* Payment summary */
+aside {
+  border-radius: 17px;
+  background: linear-gradient(135deg,var(--soft),var(--panel));
+  color: var(--ink);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 23px 26px 138px;
+  min-width: 0;
+}
+
+aside .row {
+  color: var(--ink);
+}
+
+aside strong {
+  color: var(--ink);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+#total {
+  display: block;
+  font-size: clamp(2.1rem,4vw,3.05rem);
+  letter-spacing: -.045em;
+  margin: 3px 0 14px;
+  line-height: 1.25;
+}
+
+hr {
+  border: 0;
+  border-top: 1px dashed var(--rose);
+  margin: 0 0 14px;
+}
+
+aside .row+.row {
+  margin-top: 9px;
+}
+
+#copy {
+  color: var(--accent);
+  padding: 5px;
+  margin: -5px;
+  border-radius: 6px;
+}
+
+#copy:hover {
+  background: #ffffff22;
+}
+
+#copy svg {
+  width: 19px;
+}
+
+/* Fee rules */
+details {
+  border-radius: 15px;
+  margin: 20px 0 40px;
+  box-shadow: none;
+}
+
+summary {
+  list-style: none;
+  justify-content: flex-start;
+  padding: 20px 24px;
+  gap: 12px;
+  font-weight: 600;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary svg:first-child {
+  color: var(--accent);
+}
+
+summary svg:last-child {
+  margin-left: auto;
+  color: var(--muted);
+}
+
+details[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+
+.tier {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 10px;
+  padding: 14px 24px;
+  border-top: 1px solid var(--edge);
+}
+
+.active {
+  background: var(--soft);
+  color: var(--accent);
+}
+
+details p {
+  padding: 16px 24px;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+@media (max-width: 760px) {
+  nav {
+    height: 62px;
+    padding: 0 20px;
+  }
+
+  .brand {
+    font-size: 1.28rem;
+  }
+
+  .brand svg {
+    width: 30px;
+  }
+
+  main {
+    margin: 32px auto;
+    max-width: 510px;
+    padding: 0 14px;
+  }
+
+  h1 {
+    font-size: clamp(1.5rem,6.8vw,2rem);
+    margin-bottom: 9px;
+  }
+
+  main>p {
+    font-size: 1rem;
+    margin: 0 auto 22px;
+  }
+
+  article {
+    display: block;
+    padding: 10px;
+    border-radius: 20px;
+  }
+
+  section {
+    padding: 10px 10px 20px;
+  }
+
+  .field {
+    height: 62px;
+    margin: 12px 0;
+  }
+
+  #amount {
+    font-size: 1.8rem;
+  }
+
+  .presets {
+    gap: 5px;
+  }
+
+  .presets button {
+    font-size: .875rem;
+  }
+
+  #slider {
+    margin-top: 25px;
+  }
+
+  .hint {
+    margin-top: 14px;
+    font-size: .8125rem;
+  }
+
+  aside {
+    padding: 18px 16px 112px;
+  }
+
+  #total {
+    font-size: 2.35rem;
+    margin: 4px 0 15px;
+  }
+
+  hr {
+    margin-bottom: 15px;
+  }
+
+  aside .row+.row {
+    margin-top: 9px;
+  }
+
+  details {
+    margin-top: 14px;
+  }
+
+  summary, .tier, details p {
+    padding: 16px;
+  }
+
+  .tier {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+
+}
+
+/* App receipts */
+#fees {
+  margin-top: 28px;
+}
+
+#fees h2 {
+  font-size: 1.28rem;
+  letter-spacing: -.03em;
+  margin: 0 0 4px;
+}
+
+#fees p {
+  color: var(--muted);
+  font-size: .94rem;
+  margin-bottom: 16px;
+}
+
+#apps {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 16px;
+}
+
+.receipt {
+  background: var(--paper);
+  border: 1px solid var(--edge);
+  border-radius: 18px;
+  padding: 20px;
+  min-width: 0;
+}
+
+.receipt:only-child, .combined {
+  grid-column: 1/-1;
+}
+
+.receipt h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.12rem;
+  margin: 0 0 12px;
+  letter-spacing: -.025em;
+}
+
+.receipt i {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  font: bold 1.05rem Arial;
+  color: #663700;
+  background: #ffdfab;
+}
+
+.phonepe i {
+  color: #563098;
+  background: #ebdfff;
+}
+
+.combined i {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+.receipt dl, .receipt dd {
+  margin: 0;
+}
+
+.receipt .row {
+  padding: 9px 0;
+  gap: 10px;
+}
+
+.receipt dt {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--muted);
+  font-size: .94rem;
+}
+
+.receipt .basis {
+  display: block;
+  font-size: .875rem;
+  line-height: 1.35;
+}
+
+.receipt dd {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.receipt .op {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 19px;
+  font-weight: 600;
+  font-size: 1.12rem;
+}
+
+.receipt .key dt, .receipt .key dd {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.receipt .subtotal {
+  border-block: 1px solid var(--edge);
+  margin-block: 4px;
+}
+
+.receipt .final {
+  background: var(--soft);
+  border-radius: 10px;
+  padding: 12px 10px;
+  margin: 6px -10px -6px;
+}
+
+.receipt .final dt, .receipt .final dd {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.receipt .final dd {
+  font-size: 1.17rem;
+}
+
+@media (min-width: 761px) {
+  .combined dl, .receipt:only-child dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(3,auto);
+    grid-auto-flow: column;
+    column-gap: 54px;
+  }
+
+  .combined .subtotal, .receipt:only-child .subtotal {
+    border-bottom: 0;
+    margin: 6px 0 0;
+  }
+
+}
+
+@media (max-width: 760px) {
+  #apps {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .receipt {
+    padding: 16px;
+  }
+
+  .receipt .row {
+    gap: 4px;
+  }
+
+  .receipt dt {
+    font-size: .9rem;
+    gap: 5px;
+  }
+
+  .receipt .op {
+    width: 14px;
+  }
+
+  .receipt .final {
+    margin: 6px -6px -3px;
+    padding: 10px 6px;
+  }
+
+  #fees {
+    margin-top: 22px;
+  }
+
+}
+
+header {
+  position: relative;
+}
+
+/* Decorative trim and illustration */
+header:after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 10px;
+  background: radial-gradient(ellipse at 50% 0,var(--paper) 65%,var(--edge) 68%,transparent 76%) 0 0/26px 12px repeat-x;
+}
+
+.brand, #total, h1 span, .field, .receipt .op {
+  color: var(--accent);
+}
+
+.brand svg {
+  width: 43px;
+  height: 36px;
+  transform: rotate(-10deg);
+}
+
+#theme {
+  color: var(--accent);
+  background: var(--soft);
+}
+
+h1 {
+  font-weight: 800;
+}
+
+main>p {
+  margin-bottom: 26px;
+}
+
+.field {
+  background: var(--bg);
+  border-width: 2px;
+  border-radius: 16px;
+}
+
+.presets button {
+  border-radius: 24px;
+  font-weight: 600;
+}
+
+.presets button[aria-pressed=true] {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+aside:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 32px;
+  background: linear-gradient(90deg,var(--grid) 50%,transparent 50%) 0 0/24px 24px,linear-gradient(var(--grid) 50%,transparent 50%) 0 0/24px 24px,var(--panel);
+  border-top: 2px solid var(--rose);
+  z-index: -1;
+}
+
+aside .kitty {
+  position: absolute;
+  bottom: 11px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  height: 124px;
+  pointer-events: none;
+}
+
+#fees h2:before {
+  content: "♥";
+  color: var(--rose);
+  margin-right: 9px;
+}
+
+#fees p {
+  max-width: 70ch;
+}
+
+.receipt {
+  box-shadow: 0 3px 0 var(--edge);
+}
+
+.receipt .subtotal {
+  border-block-style: dashed;
+}
+
+.receipt .final {
+  border-radius: 14px;
+}
+
+.receipt h3 {
+  font-size: 1.18rem;
+}
+
+#fees .basis {
+  font-size: .88rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--rose);
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  aside .kitty {
+    height: 100px;
+    bottom: 8px;
+  }
+
+  aside:after {
+    height: 24px;
+  }
+
+  main>p {
+    font-size: .95rem;
+    margin-bottom: 18px;
+  }
+
+  .brand svg {
+    width: 35px;
+  }
+
+}
+
+@media (max-width: 355px) {
+  .presets {
+    gap: 4px;
+  }
+
+  .presets button {
+    font-size: .8125rem;
+    letter-spacing: -.35px;
+  }
+
+  .presets button:first-child, .presets button:last-child {
+    flex: .82;
+  }
+
+}
+
+/* Third app and four-card arrangement */
+.mobikwik i {
+  color: #105381;
+  background: #d7f1ff;
+}
+
+@media (min-width: 761px) {
+  .combined:nth-child(4) {
+    grid-column: auto;
+    background: var(--bg);
+  }
+
+  .combined:nth-child(4) dl {
+    display: block;
+  }
+
+  .combined:nth-child(4) .subtotal {
+    border-bottom: 1px dashed var(--edge);
+    margin: 4px 0;
+  }
+
+}
+
+/* Effective rate beside the total fees */
+#feeRate {
+  font-size: .9rem;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+@media (max-width: 350px) {
+  #feeRate {
+    display: block;
+  }
+}
